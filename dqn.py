@@ -9,8 +9,8 @@ class DQN(nn.Module):
         self.model = nn.Sequential(
             nn.Linear(state_dim, hidden_dim),
             nn.ReLU(),
-            nn.Linear(state_dim, hidden_dim),
+            nn.Linear(hidden_dim, action_dim),
         )
 
-        def forward(self, x):
-            return self.model(x)
+    def forward(self, x):
+        return self.model(x)
